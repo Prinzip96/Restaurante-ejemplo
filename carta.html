@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta - Cuatro Cuartos</title>
+    <meta name="description" content="Carta completa del restaurante Gurmet Cuatro Cuartos">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            background: #ffffff;
+        }
+
+        /* Header */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .restaurant-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .restaurant-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .menu-subtitle {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #888;
+            font-weight: 400;
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: #1a1a1a;
+        }
+
+        /* Menu Items */
+        .menu-items {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .menu-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #fafafa;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .dish-info {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .dish-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .dish-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .dish-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .price-options {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.2rem;
+        }
+
+        .price-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .price-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        /* Special sections */
+        .baos-section {
+            background: #f8f8f8;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 3px solid #1a1a1a;
+        }
+
+        .baos-section .section-title {
+            color: #1a1a1a;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .baos-section .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        /* Allergen indicators */
+        .allergens {
+            display: flex;
+            gap: 0.2rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .allergen {
+            width: 16px;
+            height: 16px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: #666;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Footer */
+        .menu-footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-note {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .victoria-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-container {
+                padding: 2rem 1rem;
+            }
+
+            .restaurant-logo {
+                font-size: 2.5rem;
+            }
+
+            .restaurant-name {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .menu-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .dish-info {
+                padding-right: 0;
+            }
+
+            .dish-price {
+                text-align: left;
+            }
+
+            .price-options {
+                align-items: flex-start;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .menu-container {
+                max-width: none;
+                padding: 0;
+            }
+            
+            .menu-section {
+                page-break-inside: avoid;
+            }
+
+            .menu-item:hover {
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="menu-header">
+            <div class="restaurant-logo">CC</div>
+            <div class="restaurant-name">Cuatro Cuartos</div>
+            <div class="menu-subtitle">Cocina de autor con alma tradicional</div>
+        </div>
+
+        <!-- Como Empezar -->
+        <div class="menu-section">
+            <h2 class="section-title">Como Empezar</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Ensalada Cuatro Cuartos</h3>
+                        <p class="dish-description">Mix de lechuga, beicon aguacate giacatos, queso emmental parmesano y salsa Cuatro Cuartos</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">7,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Ensaladilla rusa</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">6,00 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">3,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tartar de salchichón de Málaga</h3>
+                        <p class="dish-description">Salchichón de Málaga, pasas, salsa de la casa</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">7,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Steak tartar de solomillo ternera</h3>
+                        <p class="dish-description">Solomillo de ternera cortado a cuchillo con su aliño y acompañado de nuestra salsa tártara</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">14,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tartar de atún</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">8,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tataki de atún</h3>
+                        <p class="dish-description">Lingote de atún marcado, tomates cherry, mayo kimchi y nuestra salsa</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                            <span class="allergen">S</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">9,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tiradito de atún</h3>
+                        <p class="dish-description">Laminas de atún trufadas, crema de aguacate y ponzu</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">8,50 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Para Compartir -->
+        <div class="menu-section">
+            <h2 class="section-title">Para Compartir</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Rollitos cremosos de langostinos con salsa sweet chili</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">6,60 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">3,30 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Wanton de atún</h3>
+                        <p class="dish-description">Masa de wanton acompañado de Tartar de atún picante, crema de aguacate y huevo de codorniz</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">8,40 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">4,20 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Croquetas de queso azul</h3>
+                        <p class="dish-description">Con mermelada de tomate</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">8,00 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">4,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Zamburiñas estilo japo</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                            <span class="allergen">S</span>
+                            <span class="allergen">M</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">2,95 € unidad</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Gyozas de pato</h3>
+                        <p class="dish-description">Acompañadas de salsa Hoisin de fresas, torreznos, alioli y pepinillos</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">6,90 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Fideos negros con calamaritos y alioli</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">5,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Patatas bravas</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">4,00 € unidad</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Croissant de rabo de toro</h3>
+                        <p class="dish-description">Bañado con bechamel trufada y parmesano</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                            <span class="allergen">S</span>
+                            <span class="allergen">M</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">4,75 € unidad</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Canelones de carrillada ibérica</h3>
+                        <p class="dish-description">Bañados en salsa de chocolate y cobertura de pera</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">4,30 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">3,50 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Volovanes de verduras</h3>
+                        <p class="dish-description">Cubiertos por salsa del piquillo y queso cremoso</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="price-options">
+                        <div class="price-option">
+                            <span class="price-label">ENTERA</span>
+                            <span class="price-value">6,00 €</span>
+                        </div>
+                        <div class="price-option">
+                            <span class="price-label">MEDIA</span>
+                            <span class="price-value">3,00 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aún Hay Más -->
+        <div class="menu-section">
+            <h2 class="section-title">Aún Hay Más...</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Presa ibérica</h3>
+                    </div>
+                    <div class="dish-price">11,95 € unidad</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Pata de pulpo</h3>
+                        <p class="dish-description">Sobre parmentier de patata y aceite de pimentón</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">14,00 € unidad</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flamenquín -->
+        <div class="menu-section">
+            <h2 class="section-title">Especialidades</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Flamenquín</h3>
+                        <p class="dish-description">Lomo de cerdo adobado, jamón ibérico, queso de cabra y cebolla caramelizada</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">8,75 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Baos -->
+        <div class="menu-section baos-section">
+            <h2 class="section-title">Nuestros Baos...</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Pan bao de pato</h3>
+                        <p class="dish-description">Pato confitado, mayo hoisin, cebolla frita y pepino</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                            <span class="allergen">S</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">3,80 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Pan bao de cordero</h3>
+                        <p class="dish-description">Acompañado de nuestra salsa yogurt y un toque de hierbabuena</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">3,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Pan bao de gambón</h3>
+                        <p class="dish-description">Gambón tempurizado, mayo kimchi y crema de aguacate</p>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">3,70 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Postres -->
+        <div class="menu-section">
+            <h2 class="section-title">Postres</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Brownie de chocolate con helado de vainilla</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">5,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tarta de zanahoria</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                            <span class="allergen">D</span>
+                            <span class="allergen">H</span>
+                            <span class="allergen">S</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">5,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tarta de queso</h3>
+                        <div class="allergens">
+                            <span class="allergen">G</span>
+                            <span class="allergen">L</span>
+                        </div>
+                    </div>
+                    <div class="dish-price">5,00 €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="menu-footer">
+            <div class="footer-note">Pan y piquitos (IVA no incluido)</div>
+            <div class="victoria-logo">Victoria</div>
+        </div>
+    </div>
+</body>
+</html>

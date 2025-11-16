@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Cuartos - Torremolinos (Málaga) - Restaurante</title>
+    <meta name="description" content="Restaurante en Torremolinos (Málaga) con cocina de autor y producto local. Menú degustación, carta de vinos y ambiente elegante en 4 Cuartos.">
+    <meta name="keywords" content="restaurante Torremolinos, restaurante Málaga, cocina de autor, menú degustación, alta gastronomía, reservas online, carta de vinos">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>4 Cuartos</h1>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="carta.html" class="nav-link">Carta</a>
+                <a href="#reservas" class="nav-link">Reservas</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <h1 class="hero-title">4 Cuartos</h1>
+                <p class="hero-tagline">Cocina de autor con alma tradicional</p>
+            </div>
+            <div class="hero-buttons">
+                <a href="#reservas" class="btn btn-primary">Reservar Mesa</a>
+                <a href="carta.html" class="btn btn-secondary">Ver Carta</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+
+    <!-- Photo Gallery Section -->
+    <section id="galeria" class="photo-gallery">
+        <div class="container">
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-large" data-index="0" data-icon="fa-utensils" data-title="Platos Signature">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Platos Signature</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="1" data-icon="fa-shrimp" data-title="Mariscos">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-shrimp"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Mariscos</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-tall" data-index="2" data-icon="fa-fish" data-title="Pescados">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Pescados</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="3" data-icon="fa-cookie-bite" data-title="Entrantes">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-cookie-bite"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Entrantes</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-wide" data-index="4" data-icon="fa-birthday-cake" data-title="Postres">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Postres</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="5" data-icon="fa-wine-glass" data-title="Vinos">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-wine-glass"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Vinos</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="6" data-icon="fa-coffee" data-title="Bebidas">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Bebidas</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-large" data-index="7" data-icon="fa-store" data-title="Ambiente">
+                    <div class="gallery-image">
+                        <div class="food-placeholder">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="gallery-overlay">
+                            <h3>Ambiente</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="lightbox-nav lightbox-prev" id="lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="lightbox-image-container">
+                <div class="lightbox-image" id="lightbox-image">
+                    <div class="food-placeholder lightbox-placeholder">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+                <div class="lightbox-info">
+                    <h3 id="lightbox-title">Platos Signature</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservas Section -->
+    <section id="reservas" class="reservas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Reserva tu Mesa</h2>
+                <p class="section-subtitle">Vive una experiencia gastronómica inolvidable</p>
+            </div>
+            
+            <div class="reservas-content">
+                <div class="reservas-whatsapp">
+                    <div class="whatsapp-card">
+                        <div class="whatsapp-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>Reserva por WhatsApp</h3>
+                        <p>Haz tu reserva de forma rápida y sencilla. Contáctanos directamente por WhatsApp y te confirmaremos tu mesa al instante.</p>
+                        <a href="https://wa.me/34952000000" class="btn btn-whatsapp-large" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i>
+                            Reservar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="reservas-info">
+                    <div class="info-card">
+                        <h3>Información de Contacto</h3>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Dirección</strong>
+                                <p>C. San Miguel 12, 29620 Torremolinos, Málaga</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <p>+34 952 000 000</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>info@4cuartosmalaga.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Horarios</h3>
+                        <div class="schedule">
+                            <div class="schedule-item">
+                                <span>Lunes - Jueves</span>
+                                <span>20:00 - 23:30</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Viernes - Sábado</span>
+                                <span>20:00 - 00:00</span>
+                            </div>
+                            <div class="schedule-item">
+                                <span>Domingo</span>
+                                <span>20:00 - 23:00</span>
+                            </div>
+                            <div class="schedule-item closed">
+                                <span>Martes</span>
+                                <span>Cerrado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps?q=C.%20San%20Miguel%2012,%2029620%20Torremolinos,%20M%C3%A1laga&output=embed" 
+                    width="100%" 
+                    height="300" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>4 Cuartos</h3>
+                    <p>Cocina de autor con alma tradicional. Una experiencia gastronómica única en el corazón de la ciudad.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="carta.html">Carta</a></li>
+                        <li><a href="#reservas">Reservas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> C. San Miguel 12, 29620 Torremolinos, Málaga</p>
+                        <p><i class="fas fa-phone"></i> +34 952 000 000</p>
+                        <p><i class="fas fa-envelope"></i> info@4cuartosmalaga.com</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Recibe nuestras novedades y ofertas especiales</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu email" required>
+                        <button type="submit">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Cuatro Cuartos. Todos los derechos reservados.</p>
+                    <div class="footer-links">
+                        <a href="privacidad.html">Política de Privacidad</a>
+                        <a href="aviso-legal.html">Aviso Legal</a>
+                        <a href="cookies.html">Política de Cookies</a>
+                        <a href="terminos.html">Términos y Condiciones</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner" style="display: none;">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <p>Este sitio web utiliza cookies para mejorar su experiencia de navegación. Al continuar navegando, acepta nuestro uso de cookies. Para más información, consulte nuestra <a href="cookies.html">Política de Cookies</a>.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button id="accept-cookies" class="btn-cookie btn-accept">Aceptar</button>
+                <button id="reject-cookies" class="btn-cookie btn-reject">Rechazar</button>
+                <a href="cookies.html" class="btn-cookie btn-info">Más información</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Banner Styles -->
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(44, 44, 44, 0.98);
+            color: #fff;
+            padding: 1.5rem 2rem;
+            z-index: 10000;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .cookie-text {
+            flex: 1;
+        }
+
+        .cookie-text p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+            color: #fff;
+        }
+
+        .cookie-text a {
+            color: #d4af37;
+            text-decoration: underline;
+        }
+
+        .cookie-text a:hover {
+            color: #f0d87a;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-shrink: 0;
+        }
+
+        .btn-cookie {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-accept {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .btn-accept:hover {
+            background: #f0d87a;
+        }
+
+        .btn-reject {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+        }
+
+        .btn-reject:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-info {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        .btn-info:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .cookie-banner {
+                padding: 1rem;
+            }
+
+            .cookie-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cookie-buttons {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-cookie {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Cookie Consent Script -->
+    <script>
+        // Cookie Consent Management
+        (function() {
+            const COOKIE_CONSENT_NAME = 'cookies_consent';
+            const COOKIE_EXPIRY_DAYS = 365;
+
+            function setCookie(name, value, days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                const expires = "expires=" + date.toUTCString();
+                document.cookie = name + "=" + value + ";" + expires + ";path=/;SameSite=Lax";
+            }
+
+            function getCookie(name) {
+                const nameEQ = name + "=";
+                const ca = document.cookie.split(';');
+                for (let i = 0; i < ca.length; i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+                    if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+                }
+                return null;
+            }
+
+            function showCookieBanner() {
+                const banner = document.getElementById('cookie-banner');
+                if (banner) {
+                    banner.style.display = 'block';
+                }
+            }
+
+            function hideCookieBanner() {
+                const banner = document.getElementById('cookie-banner');
+                if (banner) {
+                    banner.style.display = 'none';
+                }
+            }
+
+            function acceptCookies() {
+                setCookie(COOKIE_CONSENT_NAME, 'accepted', COOKIE_EXPIRY_DAYS);
+                hideCookieBanner();
+                // Aquí puedes añadir código para cargar cookies de terceros si es necesario
+            }
+
+            function rejectCookies() {
+                setCookie(COOKIE_CONSENT_NAME, 'rejected', COOKIE_EXPIRY_DAYS);
+                hideCookieBanner();
+                // No cargar cookies de terceros si el usuario las rechaza
+            }
+
+            // Check if user has already made a choice
+            const consent = getCookie(COOKIE_CONSENT_NAME);
+            
+            if (!consent) {
+                // Show banner after a short delay
+                setTimeout(showCookieBanner, 500);
+            }
+
+            // Event listeners
+            document.addEventListener('DOMContentLoaded', function() {
+                const acceptBtn = document.getElementById('accept-cookies');
+                const rejectBtn = document.getElementById('reject-cookies');
+
+                if (acceptBtn) {
+                    acceptBtn.addEventListener('click', acceptCookies);
+                }
+
+                if (rejectBtn) {
+                    rejectBtn.addEventListener('click', rejectCookies);
+                }
+            });
+        })();
+    </script>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
+
